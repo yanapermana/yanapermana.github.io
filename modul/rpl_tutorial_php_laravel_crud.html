@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial PHP Laravel CRUD</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #F57C00;
+      --orange-dark: #D86A00;
+      --orange-soft: #FFF1E0;
+      --ink: #2B2118;
+      --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    .navbar { background: var(--orange); }
+    .navbar-brand { color: var(--white) !important; font-weight: 700; letter-spacing: .3px; }
+    .navbar .nav-link { color: rgba(255,255,255,.88); font-weight: 500; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus { color: var(--white); text-decoration: underline; text-underline-offset: 6px; }
+    .navbar-toggler { border-color: rgba(255,255,255,.7); }
+    .navbar-toggler-icon { filter: invert(1) brightness(2); }
+
+    .hero { background: var(--orange-soft); border-bottom: 4px solid var(--orange); padding: 4rem 0; }
+    .hero h1 { font-weight: 800; color: var(--orange-dark); font-size: clamp(2rem, 5vw, 3.25rem); }
+    .hero p { max-width: 38rem; font-size: 1.125rem; }
+
+    .btn-orange { background: var(--orange); border-color: var(--orange); color: var(--white); font-weight: 600; }
+    .btn-orange:hover, .btn-orange:focus { background: var(--orange-dark); border-color: var(--orange-dark); color: var(--white); }
+    .btn-outline-orange { border: 2px solid var(--orange); color: var(--orange-dark); background: var(--white); font-weight: 600; }
+    .btn-outline-orange:hover, .btn-outline-orange:focus { background: var(--orange); color: var(--white); }
+    .btn:focus-visible, .nav-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+    .repo-card { border: 2px solid var(--orange); border-radius: .75rem; background: var(--white); }
+    .repo-card .repo-url { word-break: break-all; color: var(--orange-dark); font-weight: 600; }
+
+    footer { background: var(--orange); color: var(--white); }
+
+    #toTop { position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; display: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    #toTop.show { display: inline-flex; }
+  </style>
+</head>
+<body id="top">
+
+  <nav class="navbar navbar-expand-md sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="https://yanapermana.github.io">Yana Permana</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="https://yanapermana.github.io">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://yanapermana.github.io/jadwal.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://yanapermana.github.io/modul/index.html">Modul</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h1>Tutorial PHP Laravel CRUD</h1>
+      <p class="mt-3 mb-4">Pelajari cara membuat aplikasi data siswa dengan Laravel: tambah, tampilkan, ubah, dan hapus data. Kode lengkapnya ada di GitHub.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-orange btn-lg" href="https://github.com/khafidzdev/crud_siswa" target="_blank" rel="noopener">Buka repositori GitHub</a>
+        <button type="button" class="btn btn-outline-orange btn-lg" onclick="goBack()">Kembali</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="h4 fw-bold mb-3">Source code</h2>
+        <div class="repo-card p-4">
+          <p class="mb-2">Repositori proyek CRUD siswa:</p>
+          <a class="repo-url" href="https://github.com/khafidzdev/crud_siswa" target="_blank" rel="noopener">https://github.com/khafidzdev/crud_siswa</a>
+          <hr>
+          <p class="mb-2">Ambil kodenya dengan perintah:</p>
+          <pre class="bg-light border rounded p-3 mb-0 overflow-auto"><code>git clone https://github.com/khafidzdev/crud_siswa.git</code></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <span>&copy; <span id="year"></span> Yana Permana</span>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-light btn-sm fw-semibold" onclick="goBack()">Kembali</button>
+        <a class="btn btn-light btn-sm fw-semibold" href="#top">Ke atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="toTop" class="btn btn-orange rounded-pill px-3" aria-label="Kembali ke bagian atas">Ke atas</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function goBack() {
+      if (window.history.length > 1) { window.history.back(); }
+      else { window.location.href = "https://yanapermana.github.io"; }
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    var toTop = document.getElementById("toTop");
+    toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("show", window.scrollY > 200);
+    });
+  </script>
+</body>
+</html>
