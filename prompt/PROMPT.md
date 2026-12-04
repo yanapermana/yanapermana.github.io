@@ -852,3 +852,19 @@ Tambahkan button:
 back ke halaman sebelumnya
 to top ke bagian atas website
 Buat tema website dengan warna orange dan putih
+----------------------------------------------------------------
+Buatkan website dengan css bootstrap agar responsif, title website "Matematika SMA X: Bab 5 Persamaan dan Fungsi Kuadrat", konten website berisi:
+- materi https://drive.google.com/file/d/1RcSapzonmAyYGbP29RaXjYqGdVZM7lIi/view?usp=drive_link
+- soal https://drive.google.com/file/d/1aMMS-5uco5tSAIT9x_WeaprGau0Vkc4i/view?usp=drive_link
+- pembahasan https://drive.google.com/file/d/11-KGhu3_kLi_ZVzpZ09NHxpxST3z0DDI/view?usp=drive_link
+
+Menu navigasi brand "Yana Permana"
+Menu navigasi berisi link:
+- <a href="https://yanapermana.github.io">Home</a>
+- <a href="https://yanapermana.github.io/jadwal.html">Jadwal</a>
+- <a href="https://yanapermana.github.io/modul/index.html">Modul</a>
+
+Tambahkan button:
+back ke halaman sebelumnya
+to top ke bagian atas website
+Buat tema website dengan warna orange dan putih

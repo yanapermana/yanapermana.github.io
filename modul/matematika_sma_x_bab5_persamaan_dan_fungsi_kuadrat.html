@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matematika SMA X: Bab 5 Persamaan dan Fungsi Kuadrat</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #f26a1b;
+      --orange-dark: #c9500a;
+      --orange-soft: #fff1e6;
+      --ink: #3a2412;
+      --bs-primary: var(--orange);
+      --bs-body-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      --bs-body-color: var(--ink);
+    }
+    body { background: #fff; }
+    .navbar { background: var(--orange); }
+    .navbar-brand { font-weight: 800; color: #fff !important; letter-spacing: .2px; }
+    .navbar .nav-link { color: #fff; font-weight: 600; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus { color: var(--orange-soft); text-decoration: underline; }
+    .navbar-toggler { border-color: rgba(255,255,255,.7); }
+    .navbar-toggler-icon { filter: invert(1) brightness(2); }
+
+    .hero { background: var(--orange-soft); border-bottom: 4px solid var(--orange); }
+    .hero h1 { font-weight: 800; font-size: clamp(1.5rem, 4.5vw, 2.5rem); line-height: 1.2; }
+    .hero .formula { font-style: italic; color: var(--orange-dark); font-size: 1.15rem; }
+
+    .nav-pills .nav-link { color: var(--orange-dark); font-weight: 600; border: 2px solid var(--orange); margin: 0 .25rem .5rem 0; }
+    .nav-pills .nav-link.active { background: var(--orange); color: #fff; }
+    .nav-pills .nav-link:hover:not(.active) { background: var(--orange-soft); }
+
+    .viewer { border: 2px solid var(--orange); border-radius: .5rem; overflow: hidden; background: #fff; }
+    .viewer iframe { width: 100%; height: 75vh; min-height: 420px; border: 0; display: block; }
+    .btn-orange { background: var(--orange); color: #fff; border: 2px solid var(--orange); font-weight: 600; }
+    .btn-orange:hover, .btn-orange:focus { background: var(--orange-dark); border-color: var(--orange-dark); color: #fff; }
+    .btn-outline-orange { color: var(--orange-dark); border: 2px solid var(--orange); background: #fff; font-weight: 600; }
+    .btn-outline-orange:hover { background: var(--orange); color: #fff; }
+
+    .float-btns { position: fixed; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: .5rem; z-index: 1030; }
+    .float-btns .btn { box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    footer { background: var(--orange); color: #fff; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  </style>
+</head>
+<body id="top">
+
+  <nav class="navbar navbar-expand-md sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="https://yanapermana.github.io">Yana Permana</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="https://yanapermana.github.io">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://yanapermana.github.io/jadwal.html">Jadwal</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://yanapermana.github.io/modul/index.html">Modul</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-4 py-md-5">
+    <div class="container">
+      <p class="mb-1 fw-semibold text-secondary">Matematika SMA X</p>
+      <h1>Bab 5 Persamaan dan Fungsi Kuadrat</h1>
+      <p class="formula mb-0">ax² + bx + c = 0</p>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <ul class="nav nav-pills" id="tab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="materi-tab" data-bs-toggle="pill" data-bs-target="#materi" type="button" role="tab" aria-controls="materi" aria-selected="true">Materi</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="soal-tab" data-bs-toggle="pill" data-bs-target="#soal" type="button" role="tab" aria-controls="soal" aria-selected="false">Soal</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="pembahasan-tab" data-bs-toggle="pill" data-bs-target="#pembahasan" type="button" role="tab" aria-controls="pembahasan" aria-selected="false">Pembahasan</button>
+      </li>
+    </ul>
+
+    <div class="tab-content mt-2">
+      <section class="tab-pane fade show active" id="materi" role="tabpanel" aria-labelledby="materi-tab">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <h2 class="h4 fw-bold m-0">Materi</h2>
+          <a class="btn btn-sm btn-outline-orange" href="https://drive.google.com/file/d/1RcSapzonmAyYGbP29RaXjYqGdVZM7lIi/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+        </div>
+        <div class="viewer"><iframe src="https://drive.google.com/file/d/1RcSapzonmAyYGbP29RaXjYqGdVZM7lIi/preview" title="Materi Bab 5 Persamaan dan Fungsi Kuadrat" allow="autoplay"></iframe></div>
+      </section>
+
+      <section class="tab-pane fade" id="soal" role="tabpanel" aria-labelledby="soal-tab">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <h2 class="h4 fw-bold m-0">Soal</h2>
+          <a class="btn btn-sm btn-outline-orange" href="https://drive.google.com/file/d/1aMMS-5uco5tSAIT9x_WeaprGau0Vkc4i/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+        </div>
+        <div class="viewer"><iframe data-src="https://drive.google.com/file/d/1aMMS-5uco5tSAIT9x_WeaprGau0Vkc4i/preview" title="Soal Bab 5 Persamaan dan Fungsi Kuadrat" allow="autoplay"></iframe></div>
+      </section>
+
+      <section class="tab-pane fade" id="pembahasan" role="tabpanel" aria-labelledby="pembahasan-tab">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <h2 class="h4 fw-bold m-0">Pembahasan</h2>
+          <a class="btn btn-sm btn-outline-orange" href="https://drive.google.com/file/d/11-KGhu3_kLi_ZVzpZ09NHxpxST3z0DDI/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+        </div>
+        <div class="viewer"><iframe data-src="https://drive.google.com/file/d/11-KGhu3_kLi_ZVzpZ09NHxpxST3z0DDI/preview" title="Pembahasan Bab 5 Persamaan dan Fungsi Kuadrat" allow="autoplay"></iframe></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="py-3 text-center">
+    <small>&copy; <span id="year"></span> Yana Permana</small>
+  </footer>
+
+  <div class="float-btns">
+    <button type="button" class="btn btn-orange" onclick="history.back()" aria-label="Kembali ke halaman sebelumnya">&larr; Back</button>
+    <a class="btn btn-orange" href="#top" aria-label="Ke bagian atas halaman">&uarr; To Top</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Muat PDF soal/pembahasan hanya saat tab dibuka agar halaman cepat
+    document.querySelectorAll('[data-bs-toggle="pill"]').forEach(function (btn) {
+      btn.addEventListener('shown.bs.tab', function () {
+        var pane = document.querySelector(btn.getAttribute('data-bs-target'));
+        var frame = pane.querySelector('iframe[data-src]');
+        if (frame) { frame.src = frame.dataset.src; frame.removeAttribute('data-src'); }
+      });
+    });
+  </script>
+</body>
+</html>
